@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Ops Control Hub | Plant 33 | Versigent</title>
+     <!-- Favicon corregido -->
+    <link rel="icon" href="https://www.versigent.com/favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="https://www.versigent.com/favicon.ico" type="image/x-icon">
+    <!-- Fallback con SVG si no existe el .ico -->
+    <link rel="icon" href="https://www.versigent.com/x.svg" type="image/svg+xml">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="CSS/style.css">
+
+
+
+    <!-- Navbar con logo de Versigent -->
+    <nav class="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-2 px-4 shadow-xl sticky top-0 z-50">
+        <div class="container mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <!-- Logo Versigent -->
+                <div class="flex items-center gap-2 bg-blue-600/20 px-3 py-1.5 rounded-full border border-blue-500/30">
+                    <i class="fas fa-cube text-blue-400 text-xl"></i>
+                  <img src="https://www.versigent.com/logo.svg" alt="Versigent Logo" class="h-6 w-auto">
+                </div>
+                
+                <div class="h-6 w-px bg-slate-600 hidden sm:block"></div>
+                
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight flex items-center gap-2">
+                        PLANT 33 
+                        <span class="bg-blue-600 text-[0.6rem] px-2 py-0.5 rounded-full">SYSTEM</span>
+                    </h1>
+                    <p class="text-[0.55rem] sm:text-xs text-slate-400 flex items-center gap-1">
+                        <i class="fas fa-map-pin"></i> Logística, Calidad y Relevo
+                    </p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <span class="bg-slate-800/80 px-3 py-1.5 rounded-full text-xs border border-slate-700 flex items-center gap-2">
+                    <i class="fas fa-database text-green-400"></i>
+                    <span class="hidden xs:inline">Versigent Cloud</span>
+                    <span class="text-green-400 font-mono">●</span>
+                </span>
+                <button onclick="exportarDatos()" class="bg-slate-700 hover:bg-slate-600 p-2 rounded-full text-xs" title="Exportar datos">
+                    <i class="fas fa-download"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-3 sm:px-4 py-4 sm:py-6 max-w-7xl">
+
+        <!-- Breadcrumb con Versigent -->
+        <div class="flex items-center gap-2 text-xs text-slate-500 mb-4">
+            <i class="fas fa-cube text-blue-600"></i>
+            <span class="font-semibold text-blue-600">Versigent</span>
+            <i class="fas fa-chevron-right text-[0.5rem]"></i>
+            <span>Plant 33</span>
+            <i class="fas fa-chevron-right text-[0.5rem]"></i>
+            <span class="text-slate-700">Ops Control Hub</span>
+        </div>
+
+        <!-- Tarjetas KPI con branding Versigent -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-6">
+            <!-- Inspección Mensual -->
+            <div class="bg-white p-4 sm:p-5 rounded-xl shadow-md border-l-4 border-blue-600 hover:shadow-lg transition-all relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-16 h-16 bg-blue-50 rounded-bl-3xl -mr-4 -mt-4 opacity-50"></div>
+                <div class="flex justify-between items-start relative z-10">
+                    <div>
+                        <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Inspección Mensual</h3>
+                        <p class="text-xs text-slate-400 mt-0.5" id="metaDisplay">0/12 NP</p>
+                    </div>
+                    <i class="fas fa-clipboard-check text-blue-600 text-xl opacity-70"></i>
+                </div>
+                <div class="flex items-center justify-between mt-3 relative z-10">
+                    <span id="txtProgreso" class="text-3xl font-black text-slate-800">0/12</span>
+                    <div class="w-24 sm:w-32 bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                        <div id="barraProgreso" class="bg-blue-600 h-full w-0 transition-all duration-500"></div>
+                    </div>
+                </div>
+                <div class="text-[0.5rem] text-slate-400 mt-2 flex items-center gap-1">
+                    <i class="fas fa-microchip text-[0.4rem]"></i> Versigent Analytics
+                </div>
+            </div>
+            
+            <!-- Bloqueos Críticos -->
+            <div class="bg-white p-4 sm:p-5 rounded-xl shadow-md border-l-4 border-red-600 hover:shadow-lg transition-all relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-16 h-16 bg-red-50 rounded-bl-3xl -mr-4 -mt-4 opacity-50"></div>
+                <div class="flex justify-between items-start relative z-10">
+                    <div>
+                        <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Bloqueos Críticos</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">Requieren atención</p>
+                    </div>
+                    <i class="fas fa-exclamation-triangle text-red-600 text-xl opacity-70"></i>
+                </div>
+                <div class="flex items-center justify-between mt-3 relative z-10">
+                    <p id="countBloqueos" class="text-3xl font-black text-slate-800">0</p>
+                    <span class="text-xs bg-red-100 text-red-700 px-2 py-1 rounded-full font-medium">activos</span>
+                </div>
+                <div class="text-[0.5rem] text-slate-400 mt-2 flex items-center gap-1">
+                    <i class="fas fa-shield-alt text-[0.4rem]"></i> Monitoreo Versigent
+                </div>
+            </div>
+            
+            <!-- Eficiencia Sorteo -->
+            <div class="bg-white p-4 sm:p-5 rounded-xl shadow-md border-l-4 border-green-600 hover:shadow-lg transition-all sm:col-span-2 lg:col-span-1 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-16 h-16 bg-green-50 rounded-bl-3xl -mr-4 -mt-4 opacity-50"></div>
+                <div class="flex justify-between items-start relative z-10">
+                    <div>
+                        <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Eficiencia Sorteo</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">Promedio general</p>
+                    </div>
+                    <i class="fas fa-chart-line text-green-600 text-xl opacity-70"></i>
+                </div>
+                <div class="flex items-center justify-between mt-3 relative z-10">
+                    <p id="avgEficiencia" class="text-3xl font-black text-slate-800">0%</p>
+                    <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full font-medium">meta 85%</span>
+                </div>
+                <div class="text-[0.5rem] text-slate-400 mt-2 flex items-center gap-1">
+                    <i class="fas fa-brain text-[0.4rem]"></i> IA Versigent Predict
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid principal -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+
+            <!-- Columna izquierda: Formulario con branding Versigent -->
+            <div class="lg:col-span-5 xl:col-span-4">
+                <div class="bg-white rounded-2xl shadow-xl border border-slate-200 sticky top-24">
+                    <div class="bg-gradient-to-r from-blue-600 to-blue-800 p-4 sm:p-5 rounded-t-2xl text-white">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+                                <i class="fas fa-file-signature bg-white/20 p-2 rounded-lg text-sm"></i>
+                                Registro Versigent
+                            </h2>
+                            <i class="fas fa-cube text-white/50 text-xl"></i>
+                        </div>
+                        <p class="text-xs text-blue-100 mt-1">Sistema integrado de calidad</p>
+                    </div>
+
+                    <div class="p-4 sm:p-5 space-y-4">
+                        <!-- Número de Parte -->
+                        <div>
+                            <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide flex items-center gap-1 mb-1.5">
+                                <i class="fas fa-barcode text-blue-600"></i> Número de Parte / Referencia *
+                            </label>
+                            <input type="text" id="ref" class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition text-sm" placeholder="PN-33XXXX" required>
+                        </div>
+
+                        <!-- Datos de Sorteo -->
+                        <div class="bg-gradient-to-r from-orange-50 to-amber-50 p-4 rounded-xl border border-orange-200 space-y-3">
+                            <h3 class="text-xs font-bold text-orange-700 uppercase flex items-center gap-1">
+                                <i class="fas fa-boxes"></i> Datos de Sorteo Versigent
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <input type="text" id="sortedora" class="p-2.5 text-sm border border-orange-200 rounded-lg bg-white focus:ring-2 focus:ring-orange-500 outline-none" placeholder="Sortedora" value="Quality">
+                                <select id="turno" class="p-2.5 text-sm border border-orange-200 rounded-lg bg-white focus:ring-2 focus:ring-orange-500 outline-none">
+                                    <option value="1">1er Turno (06:00-3:30)</option>
+                                    <option value="2" selected>2do Turno (15:30-23:54)</option>
+                                    
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <div>
+                                    <label class="text-[0.6rem] font-bold text-slate-500 block">Auth</label>
+                                    <input type="number" id="cantAuth" class="w-full p-2 text-sm border border-orange-200 rounded-lg bg-white focus:ring-2 focus:ring-orange-500" placeholder="0" min="0" value="0">
+                                </div>
+                                <div>
+                                    <label class="text-[0.6rem] font-bold text-slate-500 block">Sort</label>
+                                    <input type="number" id="cantSort" class="w-full p-2 text-sm border border-orange-200 rounded-lg bg-white focus:ring-2 focus:ring-orange-500" placeholder="0" min="0" value="0">
+                                </div>
+                                <div>
+                                    <label class="text-[0.6rem] font-bold text-slate-500 block">Rech</label>
+                                    <input type="number" id="cantRech" class="w-full p-2 text-sm border border-orange-200 rounded-lg bg-white focus:ring-2 focus:ring-orange-500" placeholder="0" min="0" value="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tipo y Estatus -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-xs font-semibold text-slate-500 block mb-1">Tipo</label>
+                                <select id="tipo" class="w-full p-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-blue-500">
+                                    <option value="NP_Inspeccion">📦 Inspección (12 NP)</option>
+                                    <option value="RMA">⚠️ RMA / Bloqueo</option>
+                                    <option value="Audit">🔍 Auditoría</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-xs font-semibold text-slate-500 block mb-1">Estatus</label>
+                                <select id="estatus" class="w-full p-2.5 text-sm border border-slate-300 rounded-xl bg-slate-800 text-white font-medium">
+                                    <option value="Bloqueado">🚫 BLOQUEADO</option>
+                                    <option value="Proceso">🔵 EN PROCESO</option>
+                                    <option value="Liberado">✅ LIBERADO</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Nota -->
+                        <div>
+                            <label class="text-xs font-semibold text-slate-500 block mb-1">Instrucciones para el siguiente turno</label>
+                            <textarea id="nota" rows="3" class="w-full p-3 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none resize-none" placeholder="Escriba notas relevantes..."></textarea>
+                        </div>
+
+                        <!-- Botón de registro con branding -->
+                        <button onclick="registrarOperacion()" class="btn-pulse w-full bg-gradient-to-r from-blue-700 to-blue-800 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg hover:from-blue-800 hover:to-blue-900 transition-all flex items-center justify-center gap-2 text-sm sm:text-base">
+                            <i class="fas fa-cube"></i> REGISTRAR EN VERSIGENT CLOUD
+                        </button>
+
+                        <!-- Botones auxiliares -->
+                        <div class="flex gap-2">
+                            <button onclick="limpiarCampos()" class="w-1/2 bg-slate-200 text-slate-700 font-medium py-2 rounded-xl text-xs hover:bg-slate-300 transition">
+                                <i class="fas fa-eraser mr-1"></i> Limpiar
+                            </button>
+                            <button onclick="cargarDatosEjemplo()" class="w-1/2 bg-slate-200 text-slate-700 font-medium py-2 rounded-xl text-xs hover:bg-slate-300 transition">
+                                <i class="fas fa-flask mr-1"></i> Ejemplo
+                            </button>
+                        </div>
+
+                        <!-- Firma Versigent -->
+                        <div class="flex items-center justify-center gap-2 pt-2 border-t border-slate-100">
+                            <i class="fas fa-cube text-blue-400 text-xs"></i>
+                            <p class="text-[0.5rem] text-slate-400 text-center">
+                                Powered by <span class="font-bold text-blue-500">Versigent</span> · Quality Management System
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna derecha: Tabla con branding -->
+            <div class="lg:col-span-7 xl:col-span-8">
+                <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                    <!-- Cabecera de tabla -->
+                    <div class="bg-gradient-to-r from-slate-800 to-slate-900 p-4 sm:p-5 border-b border-slate-700 flex flex-wrap justify-between items-center gap-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-cube text-blue-400 text-lg"></i>
+                            <h3 class="text-sm sm:text-base font-bold text-white">Bitácora Versigent · Plant 33</h3>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-[0.65rem] sm:text-xs bg-slate-700 px-3 py-1.5 rounded-full font-medium text-slate-300">
+                                <i class="fas fa-cloud-upload-alt mr-1 text-blue-400"></i> Synced
+                            </span>
+                            <span id="registroCount" class="text-xs bg-blue-600 text-white px-3 py-1.5 rounded-full font-medium">
+                                0 registros
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Contenedor tabla -->
+                    <div class="table-container">
+                        <table class="w-full text-xs sm:text-sm">
+                            <thead class="bg-slate-100 text-slate-600 font-semibold uppercase text-[0.65rem] sm:text-xs">
+                                <tr>
+                                    <th class="p-3 sm:p-4 text-left">Referencia / Info</th>
+                                    <th class="p-3 sm:p-4 text-left">Sorteo (A/S/R)</th>
+                                    <th class="p-3 sm:p-4 text-left">Eficiencia</th>
+                                    <th class="p-3 sm:p-4 text-left">Estatus / Nota</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cuerpoTabla" class="divide-y divide-slate-200">
+                                <!-- Se llena dinámicamente con JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Footer con Versigent -->
+                    <div class="bg-slate-50 p-3 border-t border-slate-200 text-[0.65rem] text-slate-500 flex justify-between items-center">
+                        <span><i class="fas fa-cube text-blue-500 mr-1"></i> <span id="totalRegistros">0</span> registros en Versigent Cloud</span>
+                        <span class="font-mono">Última sincronización: <span id="ultimaActualizacion">justo ahora</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Script externo -->
+    <script src="JS/script.js"></script>
+</body>
+</html>
